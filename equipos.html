@@ -1,0 +1,284 @@
+
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CampusLoan | Equipos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="styles.css" rel="stylesheet">
+</head>
+<body>
+
+<div class="container-fluid page-shell">
+  <div class="row g-0">
+
+<div class="col-12 col-lg-3 col-xl-2 p-0">
+  <aside class="sidebar">
+    <div class="d-flex align-items-center gap-3 mb-4">
+      <div class="brand-badge">CL</div>
+      <div>
+        <div class="fw-bold">CampusLoan</div>
+        <small class="text-white-50">Control de préstamos</small>
+      </div>
+    </div>
+
+    <div class="user-chip d-flex align-items-center gap-3 mb-4">
+      <div class="rounded-circle bg-white bg-opacity-25 d-flex align-items-center justify-content-center" style="width:44px;height:44px;">
+        <i class="bi bi-person-fill text-white"></i>
+      </div>
+      <div>
+        <div class="fw-semibold">Usuario</div>
+        <small class="text-white-50">Estudiante / Admin</small>
+      </div>
+    </div>
+
+    <nav class="nav flex-column mb-4">
+      <a class="nav-link app-link " href="dashboard.html"><i class="bi bi-grid-1x2-fill"></i>Dashboard</a>
+      <a class="nav-link app-link active" href="equipos.html"><i class="bi bi-laptop-fill"></i>Equipos</a>
+      <a class="nav-link app-link " href="calendario.html"><i class="bi bi-calendar-event-fill"></i>Calendario</a>
+      <a class="nav-link app-link " href="notificaciones.html"><i class="bi bi-bell-fill"></i>Notificaciones</a>
+    </nav>
+
+    <div class="mt-auto pt-4">
+      <a class="nav-link app-link" href="login.html"><i class="bi bi-box-arrow-right"></i>Sign Out</a>
+    </div>
+  </aside>
+</div>
+
+    <main class="col-12 col-lg-9 col-xl-10">
+      <div class="content-wrap">
+
+<div class="topbar-card mb-4">
+  <div class="row g-3 align-items-center">
+    <div class="col-12 col-lg">
+      <h1 class="section-title mb-1">Equipos</h1>
+      <p class="text-secondary mb-0">Consulta disponibilidad, filtra categorías y solicita préstamos.</p>
+    </div>
+    <div class="col-12 col-lg-auto">
+  <div class="d-flex align-items-center gap-2 flex-wrap">
+    
+    <div class="dropdown">
+      <button
+        class="btn btn-light position-relative notification-btn"
+        type="button"
+        data-bs-toggle="dropdown"
+        data-bs-auto-close="outside"
+        aria-expanded="false"
+      >
+        <i class="bi bi-bell-fill"></i>
+        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+          3
+        </span>
+      </button>
+
+      <div class="dropdown-menu dropdown-menu-end p-0 notification-menu shadow border-0">
+        <div class="notification-header d-flex justify-content-between align-items-center px-3 py-3">
+          <div>
+            <h6 class="mb-0 fw-bold">Notificaciones</h6>
+            <small class="text-muted">Últimos avisos</small>
+          </div>
+          <a href="notificaciones.html" class="small text-decoration-none">Ver todas</a>
+        </div>
+
+        <div class="notification-list">
+          <a href="notificaciones.html" class="dropdown-item notification-item py-3 px-3">
+            <div class="d-flex gap-3">
+              <div class="notification-icon-sm bg-primary-subtle text-primary">
+                <i class="bi bi-check-circle-fill"></i>
+              </div>
+              <div class="flex-grow-1">
+                <div class="fw-semibold">Solicitud aprobada</div>
+                <small class="text-muted">Tu laptop fue aprobada para retiro hoy.</small>
+                <div class="small text-muted mt-1">Hace 1 hora</div>
+              </div>
+            </div>
+          </a>
+
+          <a href="notificaciones.html" class="dropdown-item notification-item py-3 px-3">
+            <div class="d-flex gap-3">
+              <div class="notification-icon-sm bg-warning-subtle text-warning">
+                <i class="bi bi-clock-history"></i>
+              </div>
+              <div class="flex-grow-1">
+                <div class="fw-semibold">Devolución próxima</div>
+                <small class="text-muted">La cámara Canon vence mañana a las 10:00 AM.</small>
+                <div class="small text-muted mt-1">Hace 1 día</div>
+              </div>
+            </div>
+          </a>
+
+          <a href="notificaciones.html" class="dropdown-item notification-item py-3 px-3">
+            <div class="d-flex gap-3">
+              <div class="notification-icon-sm bg-danger-subtle text-danger">
+                <i class="bi bi-exclamation-triangle-fill"></i>
+              </div>
+              <div class="flex-grow-1">
+                <div class="fw-semibold">Préstamo atrasado</div>
+                <small class="text-muted">El proyector BenQ MX presenta retraso de 24h.</small>
+                <div class="small text-muted mt-1">Hace 1 semana</div>
+              </div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <form class="d-flex gap-2" data-demo-search>
+      <div class="input-group">
+        <span class="input-group-text bg-white border-end-0 rounded-start-4">
+          <i class="bi bi-search"></i>
+        </span>
+        <input
+          type="text"
+          class="form-control border-start-0 rounded-end-4 search-input"
+          placeholder="Buscar equipos o préstamos"
+        >
+      </div>
+    </form>
+
+  </div>
+</div>
+  </div>
+</div>
+
+        <div class="surface-card mb-4">
+          <div class="row g-3 align-items-end">
+            <div class="col-12 col-md-6 col-xl-3">
+              <label class="form-label fw-semibold">Tipo de equipo</label>
+              <select class="form-select">
+                <option>Todos</option>
+                <option>Laptops</option>
+                <option>Tablets</option>
+                <option>Cámaras</option>
+                <option>Proyectores</option>
+              </select>
+            </div>
+            <div class="col-12 col-md-6 col-xl-3">
+              <label class="form-label fw-semibold">Estado</label>
+              <select class="form-select">
+                <option>Disponible</option>
+                <option>Prestado</option>
+                <option>Mantenimiento</option>
+              </select>
+            </div>
+            <div class="col-12 col-md-6 col-xl-3">
+              <label class="form-label fw-semibold">Sede</label>
+              <select class="form-select">
+                <option>Principal</option>
+                <option>Biblioteca</option>
+                <option>Laboratorio</option>
+              </select>
+            </div>
+            <div class="col-12 col-md-6 col-xl-3 d-grid">
+              <button class="btn btn-primary" data-demo-action="Aplicar filtros">Aplicar filtros</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-12 col-md-6 col-xl-3">
+            <div class="equipment-card">
+              <div class="equipment-image"><i class="bi bi-laptop"></i></div>
+              <div class="p-3">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <span class="badge badge-soft rounded-pill">Laptop</span>
+                  <span class="badge text-bg-success">Disponible</span>
+                </div>
+                <h3 class="h5">Dell Latitude 5420</h3>
+                <p class="text-secondary small">Procesador i5 · 16GB RAM · SSD 512GB</p>
+                <div class="d-grid gap-2">
+                  <button class="btn btn-primary" data-demo-action="Solicitar Dell Latitude 5420">Solicitar</button>
+                  <button class="btn btn-outline-secondary" data-demo-action="Ver detalle Dell Latitude 5420">Ver detalle</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-md-6 col-xl-3">
+            <div class="equipment-card">
+              <div class="equipment-image"><i class="bi bi-tablet-landscape"></i></div>
+              <div class="p-3">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <span class="badge badge-soft rounded-pill">Tablet</span>
+                  <span class="badge text-bg-success">Disponible</span>
+                </div>
+                <h3 class="h5">Samsung Tab S9 FE</h3>
+                <p class="text-secondary small">Pantalla 10.9” · 128GB · Wi‑Fi</p>
+                <div class="d-grid gap-2">
+                  <button class="btn btn-primary" data-demo-action="Solicitar Samsung Tab S9 FE">Solicitar</button>
+                  <button class="btn btn-outline-secondary" data-demo-action="Ver detalle Samsung Tab S9 FE">Ver detalle</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-md-6 col-xl-3">
+            <div class="equipment-card">
+              <div class="equipment-image"><i class="bi bi-camera"></i></div>
+              <div class="p-3">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <span class="badge badge-soft rounded-pill">Cámara</span>
+                  <span class="badge text-bg-warning">Reservada</span>
+                </div>
+                <h3 class="h5">Canon EOS M50</h3>
+                <p class="text-secondary small">Video 4K · Lente 15-45mm</p>
+                <div class="d-grid gap-2">
+                  <button class="btn btn-outline-primary" data-demo-action="Unirse a lista de espera Canon EOS M50">Lista de espera</button>
+                  <button class="btn btn-outline-secondary" data-demo-action="Ver detalle Canon EOS M50">Ver detalle</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-md-6 col-xl-3">
+            <div class="equipment-card">
+              <div class="equipment-image"><i class="bi bi-projector"></i></div>
+              <div class="p-3">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <span class="badge badge-soft rounded-pill">Proyector</span>
+                  <span class="badge text-bg-danger">Mantenimiento</span>
+                </div>
+                <h3 class="h5">Epson PowerLite</h3>
+                <p class="text-secondary small">3500 lúmenes · HDMI · VGA</p>
+                <div class="d-grid gap-2">
+                  <button class="btn btn-outline-dark" data-demo-action="Notificar disponibilidad Epson PowerLite">Notificarme</button>
+                  <button class="btn btn-outline-secondary" data-demo-action="Ver detalle Epson PowerLite">Ver detalle</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row g-4 mt-1">
+          <div class="col-12 col-md-6 col-xl-3">
+            <div class="equipment-card">
+              <div class="equipment-image"><i class="bi bi-headset-vr"></i></div>
+              <div class="p-3">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <span class="badge badge-soft rounded-pill">Laboratorio</span>
+                  <span class="badge text-bg-success">Disponible</span>
+                </div>
+                <h3 class="h5">Meta Quest 3</h3>
+                <p class="text-secondary small">Realidad virtual · 128GB</p>
+                <div class="d-grid gap-2">
+                  <button class="btn btn-primary" data-demo-action="Solicitar Meta Quest 3">Solicitar</button>
+                  <button class="btn btn-outline-secondary" data-demo-action="Ver detalle Meta Quest 3">Ver detalle</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

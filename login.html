@@ -1,0 +1,83 @@
+
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CampusLoan | Login</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="styles.css" rel="stylesheet">
+</head>
+<body>
+
+<div class="container-fluid login-shell">
+  <div class="row min-vh-100">
+    <div class="col-12 col-lg-5 d-flex align-items-center">
+      <div class="login-left w-100 h-100 d-flex flex-column justify-content-center">
+        <div class="login-card p-4 p-xl-5">
+          <div class="brand-badge mb-4">CL</div>
+          <h1 class="display-5 fw-bold mb-3">Bienvenido a CampusLoan</h1>
+          <p class="lead mb-4">Gestiona préstamos, devoluciones y alertas de equipos universitarios desde una sola plataforma.</p>
+
+          <div class="hero-check"><i class="bi bi-check2"></i><span>Consulta disponibilidad en tiempo real.</span></div>
+          <div class="hero-check"><i class="bi bi-check2"></i><span>Monitorea devoluciones próximas y atrasos.</span></div>
+          <div class="hero-check"><i class="bi bi-check2"></i><span>Accede desde desktop, tablet o móvil.</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-12 col-lg-7 d-flex align-items-center">
+      <div class="login-right container py-5">
+        <div class="row justify-content-center">
+          <div class="col-12 col-md-10 col-xl-8">
+            <div class="surface-card p-4 p-lg-5">
+              <div class="mb-4">
+                <span class="badge text-bg-primary rounded-pill px-3 py-2 mb-3">Acceso seguro</span>
+                <h2 class="fw-bold mb-2">Inicia sesión</h2>
+                <p class="text-secondary mb-0">Conecta esta vista a tu API de autenticación cuando esté disponible.</p>
+              </div>
+
+              <form>
+                <div class="mb-3">
+                  <label class="form-label fw-semibold">Correo institucional</label>
+                  <input type="email" class="form-control" placeholder="usuario@universidad.edu">
+                </div>
+
+                <div class="mb-2">
+                  <label class="form-label fw-semibold">Contraseña</label>
+                  <input type="password" class="form-control" placeholder="••••••••">
+                </div>
+
+                <div class="d-flex justify-content-end mb-4">
+                  <a href="#" class="small text-decoration-none">Olvidé mi contraseña</a>
+                </div>
+
+                <div class="d-grid gap-3">
+                  <button type="button" class="btn btn-primary btn-lg" data-demo-action="Login">Entrar</button>
+                  <a href="dashboard.html" class="btn btn-outline-secondary">Entrar como demostración</a>
+                </div>
+              </form>
+
+              <hr class="my-4">
+
+              <div class="row g-3 text-secondary small">
+                <div class="col-md-4"><i class="bi bi-shield-check me-2"></i>Acceso protegido</div>
+                <div class="col-md-4"><i class="bi bi-lightning-charge me-2"></i>Respuesta rápida</div>
+                <div class="col-md-4"><i class="bi bi-phone me-2"></i>Diseño responsive</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
