@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="es">
 <head>
@@ -17,212 +16,130 @@
 <div class="container-fluid page-shell">
   <div class="row g-0">
 
-<div class="col-12 col-lg-3 col-xl-2 p-0">
-  <aside class="sidebar">
-    <div class="d-flex align-items-center gap-3 mb-4">
-      <div class="brand-badge">CL</div>
-      <div>
-        <div class="fw-bold">CampusLoan</div>
-        <small class="text-white-50">Control de préstamos</small>
-      </div>
-    </div>
+    <div class="col-12 col-lg-3 col-xl-2 p-0">
+      <aside class="sidebar">
+        <div class="d-flex align-items-center gap-3 mb-4">
+          <div class="brand-badge">CL</div>
+          <div>
+            <div class="fw-bold">CampusLoan</div>
+            <small class="text-white-50">Control de préstamos</small>
+          </div>
+        </div>
 
-    <div class="user-chip d-flex align-items-center gap-3 mb-4">
-      <div class="rounded-circle bg-white bg-opacity-25 d-flex align-items-center justify-content-center" style="width:44px;height:44px;">
-        <i class="bi bi-person-fill text-white"></i>
-      </div>
-      <div>
-        <div class="fw-semibold">Usuario</div>
-        <small class="text-white-50">Estudiante / Admin</small>
-      </div>
-    </div>
+        <div class="user-chip d-flex align-items-center gap-3 mb-4">
+          <div class="rounded-circle bg-white bg-opacity-25 d-flex align-items-center justify-content-center" style="width:44px;height:44px;">
+            <i class="bi bi-person-fill text-white"></i>
+          </div>
+          <div>
+            <div id="sidebarUsername" class="fw-semibold">Usuario</div>
+          </div>
+        </div>
 
-    <nav class="nav flex-column mb-4">
-      <a class="nav-link app-link " href="dashboard.html"><i class="bi bi-grid-1x2-fill"></i>Dashboard</a>
-      <a class="nav-link app-link " href="equipos.html"><i class="bi bi-laptop-fill"></i>Equipos</a>
-      <a class="nav-link app-link active" href="calendario.html"><i class="bi bi-calendar-event-fill"></i>Calendario</a>
-      <a class="nav-link app-link " href="notificaciones.html"><i class="bi bi-bell-fill"></i>Notificaciones</a>
-    </nav>
+        <nav class="nav flex-column mb-4">
+          <a class="nav-link app-link" href="dashboard.html"><i class="bi bi-grid-1x2-fill"></i>Dashboard</a>
+          <a class="nav-link app-link" href="equipos.html"><i class="bi bi-laptop-fill"></i>Equipos</a>
+          <a class="nav-link app-link active" href="calendario.html"><i class="bi bi-calendar-event-fill"></i>Calendario</a>
+          <a class="nav-link app-link" href="notificaciones.html"><i class="bi bi-bell-fill"></i>Notificaciones</a>
+        </nav>
 
-    <div class="mt-auto pt-4">
-      <a class="nav-link app-link" href="login.html"><i class="bi bi-box-arrow-right"></i>Sign Out</a>
+        <div class="mt-auto pt-4">
+          <a class="nav-link app-link" href="#" data-logout><i class="bi bi-box-arrow-right"></i>Sign Out</a>
+        </div>
+      </aside>
     </div>
-  </aside>
-</div>
 
     <main class="col-12 col-lg-9 col-xl-10">
       <div class="content-wrap">
 
-<div class="topbar-card mb-4">
-  <div class="row g-3 align-items-center">
-    <div class="col-12 col-lg">
-      <h1 class="section-title mb-1">Calendario</h1>
-      <p class="text-secondary mb-0">Visualiza devoluciones, eventos y recordatorios del sistema.</p>
-    </div>
-    <div class="col-12 col-lg-auto">
-  <div class="d-flex align-items-center gap-2 flex-wrap">
-    
-    <div class="dropdown">
-      <button
-        class="btn btn-light position-relative notification-btn"
-        type="button"
-        data-bs-toggle="dropdown"
-        data-bs-auto-close="outside"
-        aria-expanded="false"
-      >
-        <i class="bi bi-bell-fill"></i>
-        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
-          3
-        </span>
-      </button>
+        <div class="topbar-card mb-4">
+          <div class="row g-3 align-items-center">
+            <div class="col-12 col-lg">
+              <h1 class="section-title mb-1">Calendario</h1>
+              <p class="text-secondary mb-0">Visualiza devoluciones y seguimiento semanal.</p>
+            </div>
 
-      <div class="dropdown-menu dropdown-menu-end p-0 notification-menu shadow border-0">
-        <div class="notification-header d-flex justify-content-between align-items-center px-3 py-3">
-          <div>
-            <h6 class="mb-0 fw-bold">Notificaciones</h6>
-            <small class="text-muted">Últimos avisos</small>
+            <div class="col-12 col-lg-auto">
+              <div class="d-flex align-items-center gap-2 flex-wrap">
+
+                <div class="dropdown">
+                  <button
+                    class="btn btn-light position-relative notification-btn"
+                    type="button"
+                    data-bs-toggle="dropdown"
+                    data-bs-auto-close="outside"
+                    aria-expanded="false"
+                  >
+                    <i class="bi bi-bell-fill"></i>
+                    <span id="notificationBadge" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger d-none">
+                      0
+                    </span>
+                  </button>
+
+                  <div class="dropdown-menu dropdown-menu-end p-0 notification-menu shadow border-0">
+                    <div class="notification-header d-flex justify-content-between align-items-center px-3 py-3">
+                      <div>
+                        <h6 class="mb-0 fw-bold">Notificaciones</h6>
+                        <small class="text-muted">Últimos avisos</small>
+                      </div>
+                      <a href="notificaciones.html" class="small text-decoration-none">Ver todas</a>
+                    </div>
+
+                    <div id="dashboardNotificationList" class="notification-list">
+                      <div class="px-3 py-3 text-muted small">Cargando notificaciones...</div>
+                    </div>
+                  </div>
+                </div>
+
+                <form id="calendarSearchForm" class="d-flex gap-2">
+                  <div class="input-group">
+                    <span class="input-group-text bg-white border-end-0 rounded-start-4">
+                      <i class="bi bi-search"></i>
+                    </span>
+                    <input
+                      id="calendarSearchInput"
+                      type="text"
+                      class="form-control border-start-0 rounded-end-4 search-input"
+                      placeholder="Buscar devoluciones"
+                    >
+                  </div>
+                </form>
+
+              </div>
+            </div>
           </div>
-          <a href="notificaciones.html" class="small text-decoration-none">Ver todas</a>
         </div>
-
-        <div class="notification-list">
-          <a href="notificaciones.html" class="dropdown-item notification-item py-3 px-3">
-            <div class="d-flex gap-3">
-              <div class="notification-icon-sm bg-primary-subtle text-primary">
-                <i class="bi bi-check-circle-fill"></i>
-              </div>
-              <div class="flex-grow-1">
-                <div class="fw-semibold">Solicitud aprobada</div>
-                <small class="text-muted">Tu laptop fue aprobada para retiro hoy.</small>
-                <div class="small text-muted mt-1">Hace 1 hora</div>
-              </div>
-            </div>
-          </a>
-
-          <a href="notificaciones.html" class="dropdown-item notification-item py-3 px-3">
-            <div class="d-flex gap-3">
-              <div class="notification-icon-sm bg-warning-subtle text-warning">
-                <i class="bi bi-clock-history"></i>
-              </div>
-              <div class="flex-grow-1">
-                <div class="fw-semibold">Devolución próxima</div>
-                <small class="text-muted">La cámara Canon vence mañana a las 10:00 AM.</small>
-                <div class="small text-muted mt-1">Hace 1 día</div>
-              </div>
-            </div>
-          </a>
-
-          <a href="notificaciones.html" class="dropdown-item notification-item py-3 px-3">
-            <div class="d-flex gap-3">
-              <div class="notification-icon-sm bg-danger-subtle text-danger">
-                <i class="bi bi-exclamation-triangle-fill"></i>
-              </div>
-              <div class="flex-grow-1">
-                <div class="fw-semibold">Préstamo atrasado</div>
-                <small class="text-muted">El proyector BenQ MX presenta retraso de 24h.</small>
-                <div class="small text-muted mt-1">Hace 1 semana</div>
-              </div>
-            </div>
-          </a>
-        </div>
-      </div>
-    </div>
-
-    <form class="d-flex gap-2" data-demo-search>
-      <div class="input-group">
-        <span class="input-group-text bg-white border-end-0 rounded-start-4">
-          <i class="bi bi-search"></i>
-        </span>
-        <input
-          type="text"
-          class="form-control border-start-0 rounded-end-4 search-input"
-          placeholder="Buscar equipos o préstamos"
-        >
-      </div>
-    </form>
-
-  </div>
-</div>
-  </div>
-</div>
 
         <div class="surface-card mb-4">
           <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
             <div>
-              <h3 class="h2 mb-1">Marzo 2026</h3>
-              <p class="text-secondary mb-0">Agenda semanal de retornos y seguimiento.</p>
+              <h3 id="calendarWeekTitle" class="h2 mb-1">Semana actual</h3>
+              <p class="text-secondary mb-0">Agenda semanal de retornos.</p>
             </div>
             <div class="d-flex gap-2">
-              <button class="btn btn-outline-secondary" data-demo-action="Semana anterior"><i class="bi bi-chevron-left"></i></button>
-              <button class="btn btn-outline-secondary" data-demo-action="Semana siguiente"><i class="bi bi-chevron-right"></i></button>
-              <button class="btn btn-primary" data-demo-action="Agregar evento">Agregar evento</button>
+              <button id="prevWeekBtn" class="btn btn-outline-secondary" type="button">
+                <i class="bi bi-chevron-left"></i>
+              </button>
+              <button id="nextWeekBtn" class="btn btn-outline-secondary" type="button">
+                <i class="bi bi-chevron-right"></i>
+              </button>
             </div>
           </div>
         </div>
 
-        <div class="surface-card">
-          <div class="calendar-grid">
-            <div></div>
-            <div class="calendar-day">Lunes 1</div>
-            <div class="calendar-day">Martes 2</div>
-            <div class="calendar-day">Miércoles 3</div>
-            <div class="calendar-day">Jueves 4</div>
-            <div class="calendar-day">Viernes 5</div>
-            <div class="calendar-day">Sábado 6</div>
-            <div class="calendar-day">Domingo 7</div>
+        <div id="calendarFeedback" class="mb-3 d-none"></div>
 
-            <div class="calendar-hour">8:00 AM</div>
-            <div class="calendar-cell"><span class="event-chip">Retorno: Laptop Dell</span></div>
-            <div class="calendar-cell"></div>
-            <div class="calendar-cell"><span class="event-chip">Aviso de retorno</span></div>
-            <div class="calendar-cell"></div>
-            <div class="calendar-cell"></div>
-            <div class="calendar-cell"></div>
-            <div class="calendar-cell"></div>
-
-            <div class="calendar-hour">10:00 AM</div>
-            <div class="calendar-cell"></div>
-            <div class="calendar-cell"><span class="event-chip">Retorno: Cámara Canon</span></div>
-            <div class="calendar-cell"></div>
-            <div class="calendar-cell"></div>
-            <div class="calendar-cell"></div>
-            <div class="calendar-cell"></div>
-            <div class="calendar-cell"></div>
-
-            <div class="calendar-hour">2:00 PM</div>
-            <div class="calendar-cell"><span class="event-chip">Notificación de atraso</span></div>
-            <div class="calendar-cell"></div>
-            <div class="calendar-cell"></div>
-            <div class="calendar-cell"></div>
-            <div class="calendar-cell"><span class="event-chip">Retorno: Tablet Samsung</span></div>
-            <div class="calendar-cell"></div>
-            <div class="calendar-cell"></div>
-
-            <div class="calendar-hour">4:00 PM</div>
-            <div class="calendar-cell"></div>
-            <div class="calendar-cell"></div>
-            <div class="calendar-cell"><span class="event-chip">Recordatorio automático</span></div>
-            <div class="calendar-cell"></div>
-            <div class="calendar-cell"></div>
-            <div class="calendar-cell"></div>
-            <div class="calendar-cell"></div>
-
-            <div class="calendar-hour">6:00 PM</div>
-            <div class="calendar-cell"></div>
-            <div class="calendar-cell"></div>
-            <div class="calendar-cell"></div>
-            <div class="calendar-cell"></div>
-            <div class="calendar-cell"></div>
-            <div class="calendar-cell"><span class="event-chip">Mantenimiento programado</span></div>
-            <div class="calendar-cell"></div>
+        <div id="calendarWeekGrid" class="row g-4">
+          <div class="col-12">
+            <div class="text-muted">Cargando calendario...</div>
           </div>
         </div>
+
       </div>
     </main>
   </div>
 </div>
 
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="app.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+<script src="app.js"></script>
 </body>
 </html>
